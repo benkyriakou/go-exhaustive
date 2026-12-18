@@ -1,0 +1,7 @@
+checkout/checkout.go:78:2: unknown lint:exhaustive option: include-vars
+checkout/checkout.go:69:2: switch statements with default cases cannot be exhaustive
+checkout/checkout.go:100:2: float64 is not a supported exhaustive type
+checkout/checkout.go:88:2: annotation isn't directly above a switch statement
+checkout/checkout.go:23:2: switch statement is not exhaustive: missing payment.StatusFailed, payment.StatusPending
+checkout/checkout.go:33:2: switch statement contains additional values: statusRefunded
+checkout/checkout.go:57:2: switch statement is not exhaustive: missing payment.MethodDirectDebit
