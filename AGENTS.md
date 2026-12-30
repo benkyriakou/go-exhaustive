@@ -54,8 +54,8 @@ This reports `payment.go:13:2: switch statement is not exhaustive: missing Statu
 
 ## Layout
 
-- `main.go`: the command, a `singlechecker` around `exhaustive.Analyzer`.
-- `exhaustive/analyzer.go`: the exported `Analyzer`, its `Doc` (shown by `-help`), and `run`, which builds an `exhaustiveAnalyzer` for each pass.
+- `main.go`: the command, a `singlechecker` around `exhaustive.Analyzer`. Its doc comment is the main documentation on pkg.go.dev, so keep it in line with the README.
+- `exhaustive/analyzer.go`: the package doc comment, the exported `Analyzer`, its `Doc` (shown by `-help`), and `run`, which builds an `exhaustiveAnalyzer` for each pass.
 - `exhaustive/exhaustive_analyzer.go`: the analysis. It finds annotations, matches each to the switch on the next line, rejects switches that can't be checked, collects values from the type's package and the current package, and reports missing and additional values.
 - `exhaustive/annotations.go`: parses the directive. Options are boolean flags on a `flag.FlagSet`.
 - `exhaustive/types.go` and `exhaustive/utils.go`: internal types and small AST helpers.

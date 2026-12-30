@@ -1,3 +1,11 @@
+// Package exhaustive provides an analyzer that checks opted-in switch
+// statements cover every value of a named string or integer type.
+//
+// A switch opts in with a "// lint:exhaustive" comment on the line directly
+// above it. The [go-exhaustive command] documents the directive, its options,
+// and an example.
+//
+// [go-exhaustive command]: https://pkg.go.dev/github.com/benkyriakou/go-exhaustive
 package exhaustive
 
 import (
@@ -17,6 +25,8 @@ Options follow the directive:
 	-include-current-package  also count values declared in the switch's package
 	-include-vars             also count package-level variables of the type`
 
+// Analyzer reports annotated switch statements that miss values of their type
+// or have cases that aren't values of the type.
 var Analyzer = &analysis.Analyzer{
 	Name:     "exhaustive",
 	Doc:      doc,
